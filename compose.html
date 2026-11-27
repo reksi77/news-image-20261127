@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1024px;height:1024px;background:#f7f3ea;color:#14181f;
+  font-family:"DejaVu Sans","Noto Sans",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.page{width:1024px;height:1024px;padding:0 12px;display:flex;flex-direction:column}
+.serif{font-family:"Noto Serif","DejaVu Serif",serif}
+/* ---- top bar ---- */
+.topbar{height:30px;flex:0 0 30px;display:flex;align-items:stretch;border-bottom:3px solid #14181f}
+.topbar .kick{background:#0f4c4c;color:#fff;font-weight:bold;font-size:13px;letter-spacing:3px;
+  display:flex;align-items:center;padding:0 12px}
+.topbar .meta{margin-left:auto;display:flex;align-items:center;font-size:11px;font-weight:bold;
+  letter-spacing:1.5px;color:#14181f}
+.topbar .meta b{color:#b3261e}
+/* ---- masthead ---- */
+.masthead{flex:0 0 76px;text-align:center;padding-top:4px}
+.masthead h1{font-family:"Noto Serif","DejaVu Serif",serif;font-size:48px;line-height:1;
+  font-weight:900;letter-spacing:.5px}
+.masthead p{font-family:"Noto Serif","DejaVu Serif",serif;font-style:italic;font-size:15.5px;
+  color:#b3261e;margin-top:5px}
+/* ---- region chips ---- */
+.chips{flex:0 0 26px;display:flex;justify-content:center;gap:6px;align-items:center}
+.chip{font-size:10px;font-weight:bold;letter-spacing:.6px;color:#fff;padding:3px 8px;border-radius:10px}
+.c-na{background:#1f6fb2}.c-eu{background:#7a5c00}.c-as{background:#b3261e}.c-me{background:#8a2be2}
+.c-af{background:#2e7d32}.c-oc{background:#00796b}.c-sa{background:#e65100}.c-wo{background:#546e7a}
+/* ---- numbers strip ---- */
+.numbers{flex:0 0 50px;display:flex;border-top:2px solid #14181f;border-bottom:2px solid #14181f;margin-top:2px}
+.num{flex:1;text-align:center;padding:5px 4px 3px;border-left:1px solid #c9bfa8}
+.num:first-child{border-left:none}
+.num .n{font-family:"Noto Serif","DejaVu Serif",serif;font-size:25px;font-weight:900;color:#b3261e;line-height:1.05}
+.num .l{font-size:9px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#3d4450;margin-top:2px}
+/* ---- UTC strip ---- */
+.utc{flex:0 0 22px;background:#0f4c4c;color:#fff;font-size:10.5px;display:flex;align-items:center;
+  padding:0 10px;letter-spacing:.3px;margin-top:4px;overflow:hidden}
+.utc b{color:#ffd76a;letter-spacing:1px;margin-right:8px;white-space:nowrap;flex:0 0 auto}
+.utc span{margin-right:12px;white-space:nowrap;flex:0 0 auto}
+.utc .t{color:#ffd76a;font-weight:bold}
+/* ---- leads ---- */
+.leads{flex:0 0 238px;display:flex;gap:10px;margin-top:8px}
+.lead{flex:1;border:1px solid #b9ad90;background:#fffdf6;display:flex;flex-direction:column;overflow:hidden}
+.lead .scene{height:114px;flex:0 0 114px}
+.lead .scene svg{display:block;width:100%;height:100%}
+.lead .cityrow{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 0}
+.lead .city{font-size:11px;font-weight:bold;letter-spacing:1.2px}
+.lead .tag{font-size:9px;font-weight:bold;letter-spacing:1px;color:#b3261e}
+.lead h2{font-family:"Noto Serif","DejaVu Serif",serif;font-size:18.5px;line-height:1.14;
+  font-weight:900;padding:3px 8px 0}
+.lead .deck{font-size:11px;line-height:1.35;color:#333a45;padding:4px 8px 0}
+.lead .src{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+  padding:5px 8px 6px;font-size:9.5px;color:#5a6270}
+.pill{font-size:8.5px;font-weight:bold;letter-spacing:1px;background:#ffd76a;color:#14181f;
+  padding:2px 6px;border-radius:2px}
+/* ---- numbered grid ---- */
+.grid10{flex:0 0 216px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.cell{border:1px solid #b9ad90;background:#fffdf6;display:flex;flex-direction:column;overflow:hidden}
+.cell .scene{height:48px;flex:0 0 48px}
+.cell .scene svg{display:block;width:100%;height:100%}
+.cell .cityrow{display:flex;justify-content:space-between;padding:4px 6px 0}
+.cell .city{font-size:9px;font-weight:bold;letter-spacing:.8px}
+.cell .tag{font-size:8px;font-weight:bold;letter-spacing:.8px;color:#b3261e}
+.cell h3{font-family:"Noto Serif","DejaVu Serif",serif;font-size:12px;line-height:1.18;
+  font-weight:900;padding:2px 6px 0}
+.cell .src{margin-top:auto;padding:3px 6px 4px;font-size:8.5px;color:#5a6270}
+.cell .num-badge{position:absolute}
+/* ---- bottom zone ---- */
+.bottom{flex:1;display:flex;gap:10px;margin-top:8px;min-height:0;overflow:hidden}
+.briefs{flex:0 0 646px;border-top:3px solid #14181f;padding-top:5px;overflow:hidden}
+.briefs h4{font-size:12px;letter-spacing:1.2px;margin-bottom:5px}
+.briefs h4 span{color:#b3261e}
+.blist{display:flex;gap:18px}
+.blist .col{flex:1}
+.bitem{font-size:10.2px;line-height:1.26;padding:1.5px 0;border-bottom:1px dotted #c9bfa8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bitem b{color:#b3261e}
+.bitem .src{color:#5a6270;font-size:9px}
+.side{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mapbox{flex:0 0 140px;border:1px solid #b9ad90;background:#e8f0f2;position:relative;overflow:hidden}
+.mapbox h5{font-size:11px;letter-spacing:1.2px;padding:4px 8px 0}
+.mapbox h5 span{float:right;font-size:9px;color:#5a6270;letter-spacing:0}
+.mapbox svg{position:absolute;left:0;top:18px;width:100%;height:120px}
+.datecheck{flex:1;border:2px solid #b3261e;background:#fdf3f2;padding:5px 8px;overflow:hidden}
+.datecheck h5{font-size:11px;letter-spacing:1.2px;color:#b3261e}
+.datecheck p{font-size:9px;color:#5a3a38;margin:2px 0 4px}
+.dc{display:flex;gap:16px}
+.dc .col{flex:1}
+.dcitem{font-size:9.5px;line-height:1.25;padding:1px 0}
+.dcitem b{color:#b3261e}
+/* ---- footer ---- */
+.footer{flex:0 0 20px;font-size:8.5px;color:#6a707c;border-top:1px solid #c9bfa8;
+  padding-top:4px;margin-top:6px}
+</style></head><body><div class="page">
+
+<div class="topbar">
+  <div class="kick">THE WORLD IN ONE PAGE</div>
+  <div class="meta"><b>40 STORIES</b>&nbsp;·&nbsp;8 REGIONS&nbsp;·&nbsp;11 FIELDS&nbsp;·&nbsp;FRIDAY EDITION</div>
+</div>
+
+<div class="masthead">
+  <h1>Friday 27 November 2026</h1>
+  <p>Storm, strikes and a deadlocked election &mdash; one day, everywhere.</p>
+</div>
+
+<div class="chips">
+  <span class="chip c-na">N AMERICA 10</span><span class="chip c-eu">EUROPE 9</span>
+  <span class="chip c-as">ASIA 10</span><span class="chip c-me">MIDDLE EAST 4</span>
+  <span class="chip c-af">AFRICA 3</span><span class="chip c-oc">OCEANIA 2</span>
+  <span class="chip c-sa">S AMERICA 1</span><span class="chip c-wo">WORLD 1</span>
+</div>
+
+<div class="numbers">
+  <div class="num"><div class="n">800,000</div><div class="l">left without power by the storm</div></div>
+  <div class="num"><div class="n">20+</div><div class="l">countries in Amazon strike</div></div>
+  <div class="num"><div class="n">$12.9bn</div><div class="l">Black Friday online sales</div></div>
+  <div class="num"><div class="n">400,000</div><div class="l">special votes in NZ count</div></div>
+  <div class="num"><div class="n">7,000 t</div><div class="l">of diesel aboard Ibiza tanker</div></div>
+  <div class="num"><div class="n">$622m</div><div class="l">F-16 kit sale to Ukraine</div></div>
+</div>
+
+<div class="utc"><b>THE DAY IN UTC</b>
+  <span><span class="t">00:03</span> Black Friday opens</span>
+  <span><span class="t">00:10</span> Trump demands GDP probe</span>
+  <span><span class="t">03:03</span> Eagles stun Cowboys</span>
+  <span><span class="t">05:04</span> NZ vote deadlocked</span>
+  <span><span class="t">05:15</span> Storm floods US</span>
+</div>
+
+<div class="leads">
+  <!-- LEAD 1 : Thanksgiving storm -->
+  <div class="lead">
+    <div class="scene"><svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="128" fill="#2b3a4a"/>
+      <rect y="96" width="320" height="32" fill="#1d2836"/>
+      <ellipse cx="70" cy="34" rx="52" ry="20" fill="#4a5a6e"/><ellipse cx="150" cy="24" rx="60" ry="22" fill="#5a6b7d"/>
+      <ellipse cx="240" cy="36" rx="56" ry="20" fill="#4a5a6e"/>
+      <polygon points="150,44 132,84 146,84 128,118 168,72 152,72 170,44" fill="#ffd76a"/>
+      <g stroke="#8fb4d8" stroke-width="2"><line x1="40" y1="60" x2="34" y2="80"/><line x1="70" y1="66" x2="64" y2="86"/>
+      <line x1="210" y1="62" x2="204" y2="82"/><line x1="250" y1="66" x2="244" y2="86"/><line x1="290" y1="60" x2="284" y2="80"/>
+      <line x1="110" y1="70" x2="104" y2="90"/><line x1="180" y1="68" x2="174" y2="88"/></g>
+      <rect x="52" y="86" width="8" height="42" fill="#14181f"/><line x1="30" y1="92" x2="82" y2="92" stroke="#14181f" stroke-width="4"/>
+      <line x1="56" y1="92" x2="44" y2="112" stroke="#14181f" stroke-width="3"/>
+      <rect x="238" y="104" width="34" height="16" fill="#3d4450"/><polygon points="236,104 255,92 274,104" fill="#5a6270"/>
+      <rect x="250" y="110" width="8" height="8" fill="#ffd76a"/>
+      <circle cx="292" cy="18" r="13" fill="#b3261e"/>
+      <text x="292" y="24" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+    </svg></div>
+    <div class="cityrow"><span class="city">NEW YORK</span><span class="tag">WEATHER</span></div>
+    <h2>Thanksgiving storm leaves 800,000 without power</h2>
+    <div class="deck">Winds to 70 mph flood the East Coast; 1,700 flights delayed, 400 cancelled as 67 million face coastal flood alerts.</div>
+    <div class="src"><span>BBC &middot; poweroutage.us</span><span class="pill">REPORTED</span></div>
+  </div>
+  <!-- LEAD 2 : Kim arsenal -->
+  <div class="lead">
+    <div class="scene"><svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="128" fill="#101a33"/>
+      <g fill="#fff"><circle cx="30" cy="20" r="2"/><circle cx="80" cy="12" r="1.6"/><circle cx="130" cy="26" r="2"/>
+      <circle cx="200" cy="14" r="1.6"/><circle cx="260" cy="24" r="2"/><circle cx="300" cy="12" r="1.5"/>
+      <circle cx="55" cy="44" r="1.4"/><circle cx="225" cy="44" r="1.4"/></g>
+      <circle cx="272" cy="34" r="20" fill="#f2e6c9"/><circle cx="264" cy="28" r="5" fill="#d8c9a0"/>
+      <circle cx="280" cy="40" r="3.5" fill="#d8c9a0"/>
+      <rect x="150" y="30" width="20" height="62" rx="9" fill="#e8e8e8"/>
+      <polygon points="160,8 148,34 172,34" fill="#b3261e"/>
+      <rect x="146" y="52" width="28" height="6" fill="#b3261e"/>
+      <rect x="142" y="88" width="36" height="8" fill="#5a6270"/>
+      <polygon points="150,96 146,118 158,118 160,96" fill="#ff9d2e"/>
+      <polygon points="166,96 162,112 174,112 170,96" fill="#ffd76a"/>
+      <rect x="20" y="104" width="280" height="24" fill="#0a1226"/>
+      <rect x="40" y="92" width="14" height="12" fill="#3d4450"/><rect x="80" y="96" width="10" height="8" fill="#3d4450"/>
+      <rect x="250" y="94" width="16" height="10" fill="#3d4450"/>
+      <circle cx="292" cy="18" r="13" fill="#b3261e"/>
+      <text x="292" y="24" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+    </svg></div>
+    <div class="cityrow"><span class="city">PYONGYANG</span><span class="tag">DEFENCE</span></div>
+    <h2>Kim vows a bigger nuclear arsenal</h2>
+    <div class="deck">Kim calls for more warheads on a tour of nuclear plants, as Seoul repatriates a North Korean fishing boat.</div>
+    <div class="src"><span>KCNA &middot; Reuters</span><span class="pill">REPORTED</span></div>
+  </div>
+  <!-- LEAD 3 : Gaza -->
+  <div class="lead">
+    <div class="scene"><svg viewBox="0 0 320 128" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="128" fill="#e8c98f"/>
+      <circle cx="262" cy="30" r="18" fill="#f7ead0"/>
+      <g fill="#8a7a5c"><ellipse cx="90" cy="46" rx="16" ry="26"/><ellipse cx="118" cy="52" rx="12" ry="20"/>
+      <ellipse cx="150" cy="42" rx="18" ry="30"/></g>
+      <g fill="#4a4030"><rect x="18" y="72" width="34" height="56"/><rect x="60" y="58" width="30" height="70"/>
+      <rect x="98" y="80" width="40" height="48"/><rect x="146" y="64" width="30" height="64"/>
+      <rect x="184" y="76" width="36" height="52"/><rect x="228" y="68" width="28" height="60"/>
+      <rect x="264" y="84" width="38" height="44"/></g>
+      <g fill="#ffd76a"><rect x="26" y="82" width="6" height="8"/><rect x="40" y="82" width="6" height="8"/>
+      <rect x="68" y="68" width="6" height="8"/><rect x="106" y="90" width="6" height="8"/>
+      <rect x="154" y="74" width="6" height="8"/><rect x="236" y="78" width="6" height="8"/></g>
+      <rect y="118" width="320" height="10" fill="#3a3226"/>
+      <circle cx="292" cy="18" r="13" fill="#b3261e"/>
+      <text x="292" y="24" font-family="DejaVu Sans" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+    </svg></div>
+    <div class="cityrow"><span class="city">GAZA CITY</span><span class="tag">CONFLICT</span></div>
+    <h2>Israeli strikes kill 10 in Gaza; Hamas weighs its reply</h2>
+    <div class="deck">Hamas weighs its reply as the ceasefire strains and talks stall.</div>
+    <div class="src"><span>Reuters</span><span class="pill">REPORTED</span></div>
+  </div>
+</div>
+
+<div class="grid10">
+  <!-- 4 NZ election -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#e8eef2"/><rect x="78" y="14" width="40" height="30" rx="3" fill="#b3261e"/>
+    <rect x="88" y="6" width="20" height="10" fill="#14181f"/><path d="M92 24 l4 5 l8 -10" stroke="#fff" stroke-width="3" fill="none"/>
+    <rect x="20" y="40" width="30" height="4" fill="#0f4c4c"/><rect x="146" y="40" width="30" height="4" fill="#0f4c4c"/>
+    <circle cx="30" cy="20" r="9" fill="#ffd76a"/><circle cx="166" cy="18" r="7" fill="#7fb3d5"/></svg></div>
+    <div class="cityrow"><span class="city">WELLINGTON</span><span class="tag">POLITICS</span></div>
+    <h3>NZ final count lands today</h3><div class="src">Electoral Commission &middot; OFFICIAL</div></div>
+  <!-- 5 Black Friday / Amazon -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#7a1f1a"/><rect x="0" y="0" width="196" height="10" fill="#f7f3ea"/>
+    <rect x="30" y="22" width="34" height="26" rx="2" fill="#ffd76a"/><rect x="80" y="18" width="34" height="30" rx="2" fill="#2e7d32"/>
+    <rect x="130" y="24" width="34" height="24" rx="2" fill="#1f6fb2"/>
+    <path d="M38 22 q8 -12 16 0 M88 18 q8 -12 16 0 M138 24 q8 -12 16 0" stroke="#14181f" stroke-width="2.5" fill="none"/>
+    <circle cx="168" cy="16" r="12" fill="#fff"/><text x="168" y="20" font-size="11" font-weight="bold" fill="#b3261e" text-anchor="middle">%</text></svg></div>
+    <div class="cityrow"><span class="city">USA</span><span class="tag">ECONOMY</span></div>
+    <h3>Black Friday opens: $12.9bn day ahead</h3><div class="src">Adobe &middot; FORECAST</div></div>
+  <!-- 6 UK migration -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#eef2e8"/>
+    <rect x="30" y="18" width="18" height="26" fill="#0f4c4c"/><rect x="58" y="26" width="18" height="18" fill="#0f4c4c"/>
+    <rect x="86" y="32" width="18" height="12" fill="#0f4c4c"/><rect x="114" y="38" width="18" height="6" fill="#b3261e"/>
+    <polyline points="28,14 70,24 100,30 140,40 168,44" stroke="#b3261e" stroke-width="3" fill="none"/>
+    <polygon points="168,44 156,40 156,50" fill="#b3261e"/></svg></div>
+    <div class="cityrow"><span class="city">LONDON</span><span class="tag">MIGRATION</span></div>
+    <h3>UK net migration at lowest since 1997</h3><div class="src">ONS &middot; OFFICIAL</div></div>
+  <!-- 7 Ibiza tanker -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#cfe3ee"/>
+    <path d="M0 40 Q25 32 50 40 T100 40 T150 40 T196 40 V56 H0 Z" fill="#1f6fb2"/>
+    <polygon points="60,14 150,14 138,34 74,34" fill="#b3261e" transform="rotate(-8 105 24)"/>
+    <rect x="92" y="6" width="8" height="10" fill="#14181f" transform="rotate(-8 96 11)"/>
+    <circle cx="160" cy="46" r="5" fill="#14181f"/><circle cx="172" cy="48" r="3" fill="#14181f"/></svg></div>
+    <div class="cityrow"><span class="city">IBIZA</span><span class="tag">DISASTER</span></div>
+    <h3>Diesel tanker capsizes off Ibiza; one dead</h3><div class="src">BBC &middot; REPORTED</div></div>
+  <!-- 8 Depardieu -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#e8e0cc"/>
+    <polygon points="98,8 30,26 166,26" fill="#8a2f2a"/><rect x="34" y="28" width="128" height="4" fill="#5a4632"/>
+    <rect x="44" y="32" width="8" height="18" fill="#f7f3ea"/><rect x="70" y="32" width="8" height="18" fill="#f7f3ea"/>
+    <rect x="96" y="32" width="8" height="18" fill="#f7f3ea"/><rect x="122" y="32" width="8" height="18" fill="#f7f3ea"/>
+    <rect x="148" y="32" width="8" height="18" fill="#f7f3ea"/><rect x="30" y="50" width="136" height="4" fill="#5a4632"/></svg></div>
+    <div class="cityrow"><span class="city">PARIS</span><span class="tag">TRIAL</span></div>
+    <h3>Depardieu to stand trial over 2018 rape</h3><div class="src">BBC &middot; REPORTED</div></div>
+  <!-- 9 Trump GDP -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#dfe8f2"/>
+    <rect x="70" y="34" width="56" height="14" fill="#f7f3ea"/><polygon points="98,12 72,34 124,34" fill="#f7f3ea"/>
+    <rect x="76" y="36" width="6" height="10" fill="#14181f"/><rect x="92" y="36" width="6" height="10" fill="#14181f"/>
+    <rect x="108" y="36" width="6" height="10" fill="#14181f"/>
+    <circle cx="150" cy="22" r="14" fill="none" stroke="#b3261e" stroke-width="3"/>
+    <line x1="160" y1="32" x2="170" y2="44" stroke="#b3261e" stroke-width="4"/>
+    <polyline points="18,44 34,32 48,38 62,24" stroke="#0f4c4c" stroke-width="3" fill="none"/></svg></div>
+    <div class="cityrow"><span class="city">WASHINGTON</span><span class="tag">POLITICS</span></div>
+    <h3>Trump seeks probe of &lsquo;fake&rsquo; GDP data</h3><div class="src">USA Today &middot; REPORTED</div></div>
+  <!-- 10 Zelensky -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="28" fill="#2f6fb2"/><rect y="28" width="196" height="28" fill="#ffd76a"/>
+    <polygon points="98,8 104,20 116,20 106,28 110,40 98,32 86,40 90,28 80,20 92,20" fill="#fff"/>
+    <rect x="130" y="10" width="52" height="36" rx="3" fill="#b3261e"/>
+    <text x="156" y="34" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle">!</text></svg></div>
+    <div class="cityrow"><span class="city">KYIV</span><span class="tag">WAR</span></div>
+    <h3>Zelenskyy warns of new Russian mass strike</h3><div class="src">BBC &middot; REPORTED</div></div>
+  <!-- 11 Tube strike -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#e8eef2"/>
+    <rect x="14" y="24" width="70" height="8" fill="#b3261e"/><circle cx="49" cy="28" r="14" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+    <rect x="100" y="12" width="60" height="32" rx="3" fill="#f7f3ea" stroke="#14181f" stroke-width="2"/>
+    <text x="130" y="26" font-size="10" font-weight="bold" fill="#14181f" text-anchor="middle">ON STRIKE</text>
+    <text x="130" y="38" font-size="9" fill="#14181f" text-anchor="middle">8 DAYS</text>
+    <line x1="104" y1="44" x2="104" y2="54" stroke="#14181f" stroke-width="2"/><line x1="156" y1="44" x2="156" y2="54" stroke="#14181f" stroke-width="2"/></svg></div>
+    <div class="cityrow"><span class="city">LONDON</span><span class="tag">STRIKE</span></div>
+    <h3>Tube drivers begin eight days of strikes</h3><div class="src">Reuters &middot; REPORTED</div></div>
+  <!-- 12 Chess -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#e8e0cc"/>
+    <g><rect x="58" y="8" width="12" height="12" fill="#14181f"/><rect x="82" y="8" width="12" height="12" fill="#f7f3ea" stroke="#14181f"/>
+    <rect x="106" y="8" width="12" height="12" fill="#14181f"/><rect x="70" y="20" width="12" height="12" fill="#f7f3ea" stroke="#14181f"/>
+    <rect x="94" y="20" width="12" height="12" fill="#14181f"/><rect x="58" y="32" width="12" height="12" fill="#f7f3ea" stroke="#14181f"/>
+    <rect x="82" y="32" width="12" height="12" fill="#14181f"/><rect x="106" y="32" width="12" height="12" fill="#f7f3ea" stroke="#14181f"/></g>
+    <text x="40" y="34" font-size="20" font-weight="bold" fill="#14181f">&#9818;</text>
+    <text x="140" y="34" font-size="20" font-weight="bold" fill="#fff" stroke="#14181f" stroke-width="1">&#9819;</text>
+    <text x="98" y="53" font-size="9" font-weight="bold" fill="#14181f" text-anchor="middle">1.5 &ndash; 1.5</text></svg></div>
+    <div class="cityrow"><span class="city">GENEVA</span><span class="tag">CHESS</span></div>
+    <h3>Gukesh, Sindarov draw Game 3, 1.5&ndash;1.5</h3><div class="src">Chess.com &middot; REPORTED</div></div>
+  <!-- 13 Musk SpaceX -->
+  <div class="cell"><div class="scene"><svg viewBox="0 0 196 56" preserveAspectRatio="xMidYMid slice">
+    <rect width="196" height="56" fill="#101a33"/>
+    <g fill="#fff"><circle cx="24" cy="12" r="1.6"/><circle cx="60" cy="18" r="1.4"/><circle cx="150" cy="10" r="1.6"/><circle cx="182" cy="20" r="1.4"/></g>
+    <polygon points="98,6 90,28 106,28" fill="#e8e8e8"/><rect x="90" y="28" width="16" height="10" fill="#b3261e"/>
+    <polygon points="94,38 90,52 98,44" fill="#ff9d2e"/><polygon points="102,38 106,50 98,44" fill="#ffd76a"/>
+    <circle cx="40" cy="40" r="10" fill="#2e7d32"/><text x="40" y="44" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">$</text>
+    <circle cx="160" cy="42" r="10" fill="#2e7d32"/><text x="160" y="46" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">$</text></svg></div>
+    <div class="cityrow"><span class="city">NEW YORK</span><span class="tag">TECH</span></div>
+    <h3>Musk: every US child gets two SpaceX shares</h3><div class="src">The Hindu &middot; REPORTED</div></div>
+</div>
+
+<div class="bottom">
+  <div class="briefs">
+    <h4>ALSO ON FRIDAY 27 NOVEMBER &mdash; <span>27 MORE STORIES</span></h4>
+    <div class="blist"><div class="col">
+      <div class="bitem"><b>14</b> Brussels &mdash; EU leaders meet on budget, Ukraine aid</div>
+      <div class="bitem"><b>15</b> Washington &mdash; US clears $622m F-16 kit for Ukraine</div>
+      <div class="bitem"><b>16</b> Khartoum &mdash; Sudanese return to a ruined capital <span class="src">Wires</span></div>
+      <div class="bitem"><b>17</b> Bashkortostan &mdash; Four tanks burn at oil station <span class="src">Wires</span></div>
+      <div class="bitem"><b>18</b> Bras&iacute;lia &mdash; Brazil names bank chief finance minister</div>
+      <div class="bitem"><b>19</b> New Delhi &mdash; Cabinet clears &#8377;11,000-cr equipment plan</div>
+      <div class="bitem"><b>20</b> Riyadh &mdash; Saudi intercepts two Houthi missiles <span class="src">Wires</span></div>
+      <div class="bitem"><b>21</b> Karachi &mdash; Six-storey collapse; 4 dead, 17 missing <span class="src">AP</span></div>
+      <div class="bitem"><b>22</b> Hanoi &mdash; Vietnam races for a US trade deal <span class="src">Wires</span></div>
+      <div class="bitem"><b>23</b> Beijing &mdash; China unveils W8000 cargo drone <span class="src">Militarnyi</span></div>
+      <div class="bitem"><b>24</b> Tokyo &mdash; Takaichi sets defence at &yen;56.3tn, 5 years <span class="src">Asahi</span></div>
+      <div class="bitem"><b>25</b> Islamabad &mdash; Pakistan to host Saudi&ndash;Turkey talks <span class="src">Wires</span></div>
+      <div class="bitem"><b>26</b> Ankara &mdash; Erdo&#287;an ratifies Mecca Defence Pact <span class="src">U.S. News</span></div>
+      <div class="bitem"><b>27</b> Tehran &mdash; Iran warns on Gulf military presence</div>
+    </div><div class="col">
+      <div class="bitem"><b>28</b> Madrid &mdash; Abascal nears power as kingmaker <span class="src">U.S. News</span></div>
+      <div class="bitem"><b>29</b> Belgrade &mdash; Serbia sets Dec 27 presidential polls <span class="src">Awaz</span></div>
+      <div class="bitem"><b>30</b> Taipei &mdash; Taiwan final campaign day <span class="src">U.S. News</span></div>
+      <div class="bitem"><b>31</b> Seoul &mdash; NK fishing boat repatriated; one stays <span class="src">Wires</span></div>
+      <div class="bitem"><b>32</b> Mexico City &mdash; Mexico stands with Cuba <span class="src">Wires</span></div>
+      <div class="bitem"><b>33</b> California &mdash; Toxic leak at fertilizer plant <span class="src">Tasnim</span></div>
+      <div class="bitem"><b>34</b> Warrap &mdash; 24 civilians killed in Warrap State <span class="src">Wires</span></div>
+      <div class="bitem"><b>35</b> Mogadishu &mdash; Cabinet approves election-law changes</div>
+      <div class="bitem"><b>36</b> New York &mdash; Huang Foundation gains $2.3bn in a day <span class="src">NDTV</span></div>
+      <div class="bitem"><b>37</b> Hong Kong &mdash; Tower-fire anniversary; flowers for 168 <span class="src">AP</span></div>
+      <div class="bitem"><b>38</b> Buffalo &mdash; Bills edge Chiefs 13&ndash;10 on walk-off kick <span class="src">NBC</span></div>
+      <div class="bitem"><b>39</b> Christchurch &mdash; India chase first series win in Test</div>
+      <div class="bitem"><b>40</b> Washington &mdash; Strobe Talbott, diplomat, dies at 80 <span class="src">WaPo</span></div>
+    </div></div>
+  </div>
+  <div class="side">
+    <div class="mapbox"><h5>WHERE IT HAPPENED <span>pins = story numbers</span></h5>
+      <svg viewBox="0 0 340 128" preserveAspectRatio="xMidYMid meet">
+        <rect width="340" height="128" fill="#dcebf2"/>
+        <g fill="#e8dcc0" stroke="#b9ad90" stroke-width="1">
+          <path d="M12 22 L88 16 L96 34 L78 52 L58 66 L36 62 L18 46 Z"/>
+          <path d="M100 8 L118 6 L120 18 L104 20 Z"/>
+          <path d="M82 68 L112 66 L116 84 L104 106 L92 100 L84 84 Z"/>
+          <path d="M162 16 L198 12 L202 34 L188 42 L168 38 Z"/>
+          <path d="M168 46 L204 44 L208 66 L198 92 L182 96 L170 72 Z"/>
+          <path d="M204 10 L330 8 L334 46 L300 58 L236 58 L210 40 Z"/>
+          <path d="M272 86 L312 84 L310 104 L282 106 Z"/>
+        </g>
+        <text x="14" y="122" font-size="8" fill="#5a6270">PACIFIC</text>
+        <text x="150" y="122" font-size="8" fill="#5a6270">ATLANTIC</text>
+        <text x="300" y="122" font-size="8" fill="#5a6270">ASIA</text>
+        <g font-family="DejaVu Sans" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">
+          <circle cx="46" cy="34" r="7" fill="#b3261e"/><text x="46" y="37">1</text>
+          <circle cx="288" cy="24" r="7" fill="#b3261e"/><text x="288" y="27">2</text>
+          <circle cx="200" cy="50" r="7" fill="#b3261e"/><text x="200" y="53">3</text>
+          <circle cx="316" cy="102" r="7" fill="#b3261e"/><text x="316" y="105">4</text>
+          <circle cx="58" cy="44" r="7" fill="#b3261e"/><text x="58" y="47">5</text>
+          <circle cx="162" cy="14" r="7" fill="#b3261e"/><text x="162" y="17">6</text>
+          <circle cx="168" cy="44" r="7" fill="#b3261e"/><text x="168" y="47">7</text>
+          <circle cx="176" cy="28" r="7" fill="#b3261e"/><text x="176" y="31">8</text>
+          <circle cx="56" cy="60" r="7" fill="#b3261e"/><text x="56" y="63">9</text>
+          <circle cx="198" cy="14" r="7" fill="#b3261e"/><text x="198" y="17">10</text>
+          <circle cx="156" cy="30" r="7" fill="#b3261e"/><text x="156" y="33">11</text>
+          <circle cx="186" cy="40" r="7" fill="#b3261e"/><text x="186" y="43">12</text>
+          <circle cx="76" cy="32" r="7" fill="#b3261e"/><text x="76" y="35">13</text>
+        </g>
+      </svg>
+    </div>
+    <div class="datecheck"><h5>DATE CHECK &mdash; NOT 27 NOVEMBER</h5>
+      <p>These broke on other days &mdash; not today&rsquo;s news.</p>
+      <div class="dc"><div class="col">
+        <div class="dcitem"><b>&times;</b> Kuwait drone strike, 2 Italians dead &mdash; 26 Nov</div>
+        <div class="dcitem"><b>&times;</b> Texas band raises $350k for parade &mdash; 26 Nov</div>
+        <div class="dcitem"><b>&times;</b> Pacifica pier destroyed &mdash; 26 Nov</div>
+      </div><div class="col">
+        <div class="dcitem"><b>&times;</b> Germany synagogue-plot arrests &mdash; 26 Nov</div>
+        <div class="dcitem"><b>&times;</b> Macron accuses Le Pen &mdash; 26 Nov</div>
+        <div class="dcitem"><b>&times;</b> 100th Macy&rsquo;s parade postponed &mdash; 25 Nov</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Every story happened, or was first reported, on Friday 27 November 2026. Disputed claims are attributed, not stated as fact. Sources: Reuters, AP, BBC, USA Today, ONS, KCNA, Adobe, Asahi, NDTV, WaPo.</div>
+
+</div></body></html>
